@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Data
 public class PurchaseRequest {
@@ -13,7 +14,7 @@ public class PurchaseRequest {
     private String description;
     @NotNull
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private String transactionDate;
+    private LocalDate transactionDate;
     @NotNull
     @DecimalMin("0.01")
     @Digits(integer = 10, fraction = 2)

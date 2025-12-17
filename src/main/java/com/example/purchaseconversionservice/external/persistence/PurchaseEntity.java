@@ -2,14 +2,20 @@ package com.example.purchaseconversionservice.external.repositories;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.*;
-import org.springframework.data.annotation.Id;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@Table(name = "purchases")
+@Getter
+@Setter
 public class PurchaseEntity {
     @Id
     private UUID id;
