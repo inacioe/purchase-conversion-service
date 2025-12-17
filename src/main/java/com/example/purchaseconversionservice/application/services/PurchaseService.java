@@ -1,27 +1,25 @@
 package com.example.purchaseconversionservice.application.services;
 
-import com.example.purchaseconversionservice.application.ports.PurchasePort;
-import com.example.purchaseconversionservice.application.ports.commands.CreatePurchaseCommand;
-import com.example.purchaseconversionservice.domain.model.Currency;
-import com.example.purchaseconversionservice.domain.model.Purchase;
+import com.example.purchaseconversionservice.application.commands.CreatePurchaseCommand;
+import com.example.purchaseconversionservice.application.dto.ConvertedPurchaseResponse;
+import com.example.purchaseconversionservice.application.ports.in.PurchasePort;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PurchaseService implements PurchasePort {
 
     @Override
-    public Purchase create(CreatePurchaseCommand command) {
+    public void create(CreatePurchaseCommand command) {
         // validate business rules
         // create purchase entity
         // persist purchase entity
-        return null;
     }
 
     @Override
-    public Purchase convert(String id, Currency targetCurrency) {
+    public ConvertedPurchaseResponse convert(String id, String targetCurrency) {
         // retrieve purchase by id
         // perform currency conversion
         // return updated purchase
-        return null;
+        return ConvertedPurchaseResponse.builder().build();
     }
 }

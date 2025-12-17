@@ -1,14 +1,20 @@
 package com.example.purchaseconversionservice.external.controllers;
 
-import com.example.purchaseconversionservice.application.ports.PurchasePort;
-import com.example.purchaseconversionservice.application.ports.commands.CreatePurchaseCommand;
-import com.example.purchaseconversionservice.domain.model.Currency;
-import com.example.purchaseconversionservice.external.controllers.dtos.PurchaseRequest;
-import com.example.purchaseconversionservice.external.controllers.dtos.PurchaseResponse;
+import com.example.purchaseconversionservice.application.commands.CreatePurchaseCommand;
+import com.example.purchaseconversionservice.application.dto.ConvertedPurchaseResponse;
+import com.example.purchaseconversionservice.application.ports.in.PurchasePort;
+import com.example.purchaseconversionservice.external.controllers.dto.PurchaseRequest;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDate;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/purchases")
@@ -20,19 +26,23 @@ public class PurchaseController {
     }
 
     @PostMapping
-    public ResponseEntity<PurchaseResponse> create(@RequestBody PurchaseRequest request) {
-        purchasePort.create(new CreatePurchaseCommand(
-                request.getDescription(),
-                LocalDate.parse(request.getTransactionDate()),
-                request.getAmountUsd()
-        ));
-        return ResponseEntity.ok(new PurchaseResponse());
+    public ResponseEntity<UUID> create(@Valid @RequestBody PurchaseRequest request) {
+        UUID purchaseId = UUID.randomUUID();
+        purchasePort.create(CreatePurchaseCommand.builder()
+                .purchaseId(purchaseId)
+                .description(request.getDescription())
+                .transactionDate(request.getTransactionDate())
+                .amountUsd(request.getAmountUsd()).build());
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(purchaseId);
     }
 
-
-    @PostMapping
-    public ResponseEntity<PurchaseResponse> convert(@RequestBody PurchaseRequest request) {
-        purchasePort.convert(request.getDescription(), new Currency());
-        return ResponseEntity.ok(new PurchaseResponse());
+    @PostMapping("/{id}/convert")
+    public ResponseEntity<ConvertedPurchaseResponse> convert(@PathVariable String id,
+                                                             @RequestParam String targetCurrency) {
+        ConvertedPurchaseResponse response = purchasePort.convert(id, targetCurrency);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

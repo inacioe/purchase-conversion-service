@@ -1,4 +1,4 @@
-package com.example.purchaseconversionservice.application.ports.commands;
+package com.example.purchaseconversionservice.application.commands;
 
 import lombok.Builder;
 

@@ -1,6 +1,8 @@
 spring:
+  application:
+    name: purchase-conversion-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/purchase_db
+    url: jdbc:postgresql://127.0.0.1:5432/purchase_db
     username: purchase
     password: purchase
     driver-class-name: org.postgresql.Driver
@@ -9,7 +11,6 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
-
 
 #Treasury Reporting Rates configuration
 fiscaldata:

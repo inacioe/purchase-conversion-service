@@ -1,4 +1,4 @@
-package com.example.purchaseconversionservice.external.repositories;
+package com.example.purchaseconversionservice.external.persistence;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;

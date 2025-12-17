@@ -1,4 +1,4 @@
-package com.example.purchaseconversionservice.external.repositories;
+package com.example.purchaseconversionservice.external.persistence;
 
 public class JpaPurchaseRepository {
 }

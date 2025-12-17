@@ -1,11 +1,10 @@
-package com.example.purchaseconversionservice.application.ports;
+package com.example.purchaseconversionservice.application.ports.in;
 
-import com.example.purchaseconversionservice.application.ports.commands.CreatePurchaseCommand;
-
-import java.util.Currency;
+import com.example.purchaseconversionservice.application.commands.CreatePurchaseCommand;
+import com.example.purchaseconversionservice.application.dto.ConvertedPurchaseResponse;
 
 public interface PurchasePort {
 
     void create(CreatePurchaseCommand command);
-    void convert(String id, Currency targetCurrency);
+    ConvertedPurchaseResponse convert(String id, String targetCurrency);
 }

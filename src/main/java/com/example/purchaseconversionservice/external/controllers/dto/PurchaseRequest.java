@@ -1,4 +1,4 @@
-package com.example.purchaseconversionservice.external.controllers.dtos;
+package com.example.purchaseconversionservice.external.controllers.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;

@@ -1,7 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.0.0'
-	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.springframework.boot' version '3.3.5'
 }
 
 group = 'com.example'
@@ -19,20 +18,51 @@ repositories {
 }
 
 dependencies {
-	compileOnly 'org.projectlombok:lombok:1.18.34'
-	annotationProcessor 'org.projectlombok:lombok:1.18.34'
-
-	testCompileOnly 'org.projectlombok:lombok:1.18.34'
-	testAnnotationProcessor 'org.projectlombok:lombok:1.18.34'
+	implementation platform("org.springframework.boot:spring-boot-dependencies:3.3.5")
 
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-json'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	implementation 'org.flywaydb:flyway-core:10.17.0'
+	implementation 'org.flywaydb:flyway-database-postgresql:10.17.0'
+
 	runtimeOnly 'org.postgresql:postgresql'
+
+	compileOnly 'org.projectlombok:lombok:1.18.34'
+	annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+tasks.register('dockerUp') {
+	group = 'docker'
+	description = 'Starts required Docker containers for local development'
+
+	doLast {
+		def process = ["docker", "compose", "up", "-d"].execute()
+		process.waitFor()
+
+		if (process.exitValue() != 0) {
+			throw new GradleException(
+					"Failed to start Docker containers. Make sure Docker is running."
+			)
+		}
+	}
+}
+
+tasks.named('bootRun') {
+	dependsOn 'dockerUp'
+}
+
+tasks.register('runLocal') {
+	group = 'application'
+	description = 'Starts Docker containers and runs the application locally'
+	dependsOn 'dockerUp', 'bootRun'
 }

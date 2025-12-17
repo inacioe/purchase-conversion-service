@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.purchaseconversionservice.application.services.PurchaseServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-12-17T00:06:32.650Z" hostname="Erikas-MacBook-Pro.local" time="0.005">
+  <properties/>
+  <testcase name="create()" classname="com.example.purchaseconversionservice.application.services.PurchaseServiceTest" time="0.005"/>
+  <testcase name="convert()" classname="com.example.purchaseconversionservice.application.services.PurchaseServiceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,14 +1,13 @@
-package com.example.purchaseconversionservice.application.dtos;
+package com.example.purchaseconversionservice.application.dto;
 
 import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.UUID;
 
 @Builder
 public record ConvertedPurchaseResponse(
-        UUID id,
+        String id,
         String description,
         LocalDate transactionDate,
         BigDecimal originalAmountUsd,
