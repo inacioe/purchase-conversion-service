@@ -1,5 +1,6 @@
 package com.example.purchaseconversionservice.external.controllers;
 
+import com.example.purchaseconversionservice.application.commands.ConvertPurchaseCommand;
 import com.example.purchaseconversionservice.application.commands.CreatePurchaseCommand;
 import com.example.purchaseconversionservice.application.dto.ConvertedPurchaseResponse;
 import com.example.purchaseconversionservice.application.ports.in.PurchasePort;
@@ -42,7 +43,10 @@ public class PurchaseController {
     @PostMapping("/{id}/convert")
     public ResponseEntity<ConvertedPurchaseResponse> convert(@PathVariable String id,
                                                              @RequestParam String targetCurrency) {
-        ConvertedPurchaseResponse response = purchasePort.convert(id, targetCurrency);
+        ConvertedPurchaseResponse response = purchasePort.convert(ConvertPurchaseCommand.builder()
+                .purchaseId(id)
+                .targetCurrency(targetCurrency)
+                .build());
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

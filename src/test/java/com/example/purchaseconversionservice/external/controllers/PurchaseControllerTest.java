@@ -1,5 +1,6 @@
 package com.example.purchaseconversionservice.external.controllers;
 
+import com.example.purchaseconversionservice.application.commands.ConvertPurchaseCommand;
 import com.example.purchaseconversionservice.application.commands.CreatePurchaseCommand;
 import com.example.purchaseconversionservice.application.dto.ConvertedPurchaseResponse;
 import com.example.purchaseconversionservice.application.ports.in.PurchasePort;
@@ -17,7 +18,6 @@ import java.time.LocalDate;
 import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -57,6 +57,10 @@ class PurchaseControllerTest {
     void convertsPurchaseAndReturnConvertedPurchase() throws Exception {
         String purchaseId = "550e8400-e29b-41d4-a716-446655440000";
         String targetCurrency = "BRL";
+        ConvertPurchaseCommand convertPurchaseCommand = ConvertPurchaseCommand.builder()
+                .purchaseId(purchaseId)
+                .targetCurrency(targetCurrency)
+                .build();
         ConvertedPurchaseResponse response =
                 new ConvertedPurchaseResponse(
                         purchaseId,
@@ -67,7 +71,7 @@ class PurchaseControllerTest {
                         new BigDecimal("40.00")
                 );
 
-        when(purchasePort.convert(eq(purchaseId), eq("BRL")))
+        when(purchasePort.convert(convertPurchaseCommand))
                 .thenReturn(response);
         String expectedJson = objectMapper.writeValueAsString(response);
 
@@ -77,7 +81,7 @@ class PurchaseControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().json(expectedJson));
 
-        verify(purchasePort).convert(purchaseId, targetCurrency);
+        verify(purchasePort).convert(convertPurchaseCommand);
     }
 
     @Test
