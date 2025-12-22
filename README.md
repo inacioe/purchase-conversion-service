@@ -90,7 +90,16 @@ Converts a stored purchase to the specified target currency.
 ### Successful response
 
 200 OK
-
+```json
+{
+  "id": "7f9d9b3a-2b3c-4f7c-9c6b-8c3e9d6c9e21",
+  "description": "Coffee",
+  "transactionDate": "2025-01-15",
+  "originalAmountUsd": 64.25,
+  "exchangeRate": 0.744,
+  "convertedAmount": 47.80
+}
+```
 ### Error Responses
 
 #### Purchase not found
