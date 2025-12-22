@@ -14,6 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.not;
@@ -55,7 +56,7 @@ class PurchaseControllerTest {
 
     @Test
     void convertsPurchaseAndReturnConvertedPurchase() throws Exception {
-        String purchaseId = "550e8400-e29b-41d4-a716-446655440000";
+        String purchaseId = String.valueOf(UUID.randomUUID());
         String targetCurrency = "BRL";
         ConvertPurchaseCommand convertPurchaseCommand = ConvertPurchaseCommand.builder()
                 .purchaseId(purchaseId)

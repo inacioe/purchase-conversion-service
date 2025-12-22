@@ -27,8 +27,8 @@ public class PurchaseController {
     }
 
     @PostMapping
-    public ResponseEntity<UUID> create(@Valid @RequestBody PurchaseRequest request) {
-        UUID purchaseId = UUID.randomUUID();
+    public ResponseEntity<String> create(@Valid @RequestBody PurchaseRequest request) {
+        String purchaseId = String.valueOf(UUID.randomUUID());
         purchasePort.create(CreatePurchaseCommand.builder()
                 .purchaseId(purchaseId)
                 .description(request.getDescription())

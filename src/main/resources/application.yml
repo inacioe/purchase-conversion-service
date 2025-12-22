@@ -12,8 +12,12 @@ spring:
   flyway:
     enabled: true
 
+logging:
+  level:
+    com.example.purchaseconversionservice: DEBUG
+
 #Treasury Reporting Rates configuration
-fiscaldata:
+treasury:
   base-url: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/
   endpoints:
     rates-of-exchange: v1/accounting/od/rates_of_exchange
