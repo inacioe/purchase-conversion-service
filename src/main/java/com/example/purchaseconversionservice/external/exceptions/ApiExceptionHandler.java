@@ -1,4 +1,4 @@
-package com.example.purchaseconversionservice.external;
+package com.example.purchaseconversionservice.external.exceptions;
 
 import com.example.purchaseconversionservice.application.exceptions.NoValidRateFoundException;
 import com.example.purchaseconversionservice.application.exceptions.PurchaseNotFoundException;
