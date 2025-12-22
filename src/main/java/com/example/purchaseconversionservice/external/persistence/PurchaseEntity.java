@@ -9,6 +9,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.UUID;
 
 @Entity
@@ -24,10 +25,19 @@ public class PurchaseEntity {
 
     public static PurchaseEntity fromDomain(Purchase purchase) {
         PurchaseEntity entity = new PurchaseEntity();
-        entity.id = purchase.getId();
-        entity.description = purchase.getDescription();
-        entity.transactionDate = purchase.getTransactionDate();
-        entity.amountUsd = purchase.getAmountUsd();
+        entity.id = UUID.fromString(purchase.id());
+        entity.description = purchase.description();
+        entity.transactionDate = purchase.transactionDate();
+        entity.amountUsd = purchase.amountUsd();
         return entity;
+    }
+
+    public static Optional<Purchase> toDomain(PurchaseEntity purchaseEntity) {
+        return Optional.of(new Purchase(
+                String.valueOf(purchaseEntity.id),
+                purchaseEntity.description,
+                purchaseEntity.transactionDate,
+                purchaseEntity.amountUsd
+        ));
     }
 }

@@ -29,14 +29,13 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 @ExtendWith(SpringExtension.class)
 class TreasuryClientTest {
 
-    private RestTemplate restTemplate;
     private MockRestServiceServer mockServer;
     private TreasuryClient client;
     private ObjectMapper objectMapper;
 
     @BeforeEach
     void setUp() {
-        restTemplate = new RestTemplate();
+        RestTemplate restTemplate = new RestTemplate();
         mockServer = MockRestServiceServer.createServer(restTemplate);
         objectMapper = new ObjectMapper();
         objectMapper.registerModule(new JavaTimeModule());

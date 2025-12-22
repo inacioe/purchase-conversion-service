@@ -1,5 +1,8 @@
 package com.example.purchaseconversionservice.external.controllers;
 
+import com.example.purchaseconversionservice.application.exceptions.NoValidRateFoundException;
+import com.example.purchaseconversionservice.application.exceptions.PurchaseNotFoundException;
+import com.example.purchaseconversionservice.application.exceptions.UnsupportedCurrencyException;
 import com.example.purchaseconversionservice.domain.exceptions.InvalidPurchaseAmountException;
 import com.example.purchaseconversionservice.domain.exceptions.InvalidPurchaseDateException;
 import com.example.purchaseconversionservice.external.controllers.dto.ErrorResponse;
@@ -26,6 +29,31 @@ public class ApiExceptionHandler {
         return ResponseEntity
                 .badRequest()
                 .body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(UnsupportedCurrencyException.class)
+    public ResponseEntity<ErrorResponse> handleUnsupportedCurrency(
+            UnsupportedCurrencyException ex
+    ) {
+        return ResponseEntity
+                .unprocessableEntity()
+                .body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(NoValidRateFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoValidRate(
+            NoValidRateFoundException ex
+    ) {
+        return ResponseEntity
+                .unprocessableEntity()
+                .body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(PurchaseNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handlePurchaseNotFound() {
+        return ResponseEntity
+                .notFound()
+                .build();
     }
 }
 
