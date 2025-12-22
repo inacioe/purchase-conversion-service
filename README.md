@@ -168,6 +168,7 @@ At the moment, the service supports the following target currencies:
 - Java 17 or higher
 
 - Gradle
+- Docker
 
 ### Run locally
    ```bash
