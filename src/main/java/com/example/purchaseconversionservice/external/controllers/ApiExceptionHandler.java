@@ -6,6 +6,7 @@ import com.example.purchaseconversionservice.application.exceptions.UnsupportedC
 import com.example.purchaseconversionservice.domain.exceptions.InvalidPurchaseAmountException;
 import com.example.purchaseconversionservice.domain.exceptions.InvalidPurchaseDateException;
 import com.example.purchaseconversionservice.external.controllers.dto.ErrorResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -50,10 +51,10 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(PurchaseNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handlePurchaseNotFound() {
+    public ResponseEntity<ErrorResponse> handlePurchaseNotFound(PurchaseNotFoundException ex) {
         return ResponseEntity
-                .notFound()
-                .build();
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage()));
     }
 }
 
